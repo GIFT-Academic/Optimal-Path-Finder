@@ -1,5 +1,7 @@
 import type { Graph } from "../types/graph";
 
+export type Network = typeof network;
+
 export const network: Graph = {
   nodes: {
     Lahore: { x: 100, y: 280 },
