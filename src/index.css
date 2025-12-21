@@ -1,0 +1,219 @@
+/* ===============================
+   Design Tokens
+================================ */
+
+:root {
+  --bg-main: radial-gradient(circle at top, #1f243a 0%, #0f1220 70%);
+  --panel-bg: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.12);
+
+  --text-main: #f1f2f7;
+  --text-muted: #a6accd;
+
+  --accent-primary: #5ddcff;
+  --accent-secondary: #c77dff;
+  --accent-warn: #ff6b6b;
+}
+
+/* ===============================
+   Reset & Base
+================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===============================
+   Layout
+================================ */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 240px 1fr 280px;
+  gap: 18px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+/* ===============================
+   Panels
+================================ */
+
+.panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.panel h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* ===============================
+   Form Controls
+================================ */
+
+label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:hover {
+  border-color: var(--accent-primary);
+}
+
+select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(93, 220, 255, 0.25);
+}
+
+/* ===============================
+   Buttons
+================================ */
+
+button {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  color: #111;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  box-shadow: 0 6px 18px rgba(93, 220, 255, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(93, 220, 255, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(93, 220, 255, 0.3);
+}
+
+/* Clear / secondary button */
+button:last-child {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+button:last-child:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===============================
+   Button Grid
+================================ */
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ===============================
+   Metrics & Text
+================================ */
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.metric span {
+  font-weight: 600;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.notice {
+  font-size: 0.8rem;
+  color: var(--accent-warn);
+}
+
+/* ===============================
+   SVG Graph
+================================ */
+
+svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid var(--panel-border);
+}
+
+/* ===============================
+   Responsive
+================================ */
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  svg {
+    min-height: 360px;
+  }
+}
