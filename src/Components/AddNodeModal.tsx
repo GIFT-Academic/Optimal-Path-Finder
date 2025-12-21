@@ -40,7 +40,7 @@ export function AddNodeModal({ visible, onClose, onAddNode }: Props) {
       <div className="modal">
         <h3>Add New Node</h3>
         <label>
-          Node ID:
+          New Node:
           <input value={id} onChange={(e) => setId(e.target.value)} />
         </label>
 

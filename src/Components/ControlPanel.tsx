@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AddNodeModal } from "./AddNodeModal"; // import the modal
+import { AddNodeModal } from "./AddNodeModal";
 
 interface Props {
   nodes: string[];
@@ -9,7 +9,7 @@ interface Props {
   setEnd: (v: string) => void;
   run: (algo: "BFS" | "DFS" | "UCS") => void;
   reset: () => void;
-  onAddNode: (id: string, connections: { to: string; weight: number }[]) => void; // callback to add node
+  onAddNode: (id: string, connections: { to: string; weight: number }[]) => void;
 }
 
 export function ControlPanel({

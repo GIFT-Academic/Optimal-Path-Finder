@@ -16,42 +16,37 @@ export default function App() {
   const [algo, setAlgo] = useState("");
   const [cost, setCost] = useState(0);
 
-const handleAddNode = (
-  id: string,
-  connections: { to: string; weight: number }[]
-) => {
-  if (network.nodes[id]) return alert("Node already exists!");
+  const handleAddNode = (
+    id: string,
+    connections: { to: string; weight: number }[]
+  ) => {
+    if (network.nodes[id]) return alert("Node already exists!");
 
-  // Compute a small offset beyond current graph bounds
-  const OFFSET = 50; // just a bit outside
-  const nodesArray = Object.values(network.nodes);
-  
-  // Find current max X and Y
-  const maxX = nodesArray.length ? Math.max(...nodesArray.map(n => n.x)) : 0;
-  const maxY = nodesArray.length ? Math.max(...nodesArray.map(n => n.y)) : 0;
+    const OFFSET = 50;
+    const nodesArray = Object.values(network.nodes);
 
-  network.nodes[id] = {
-    x: maxX + OFFSET,
-    y: maxY + OFFSET,
+    const maxX = nodesArray.length
+      ? Math.max(...nodesArray.map((n) => n.x))
+      : 0;
+    const maxY = nodesArray.length
+      ? Math.max(...nodesArray.map((n) => n.y))
+      : 0;
+
+    network.nodes[id] = {
+      x: maxX + OFFSET,
+      y: maxY + OFFSET,
+    };
+
+    network.edges[id] = {};
+
+    for (const conn of connections) {
+      if (!network.nodes[conn.to]) continue;
+      network.edges[id][conn.to] = conn.weight;
+      network.edges[conn.to][id] = conn.weight;
+    }
+
+    setNodes(Object.keys(network.nodes));
   };
-
-  // Initialize edges object
-  network.edges[id] = {};
-
-  // Connect new node to selected existing nodes
-  for (const conn of connections) {
-    if (!network.nodes[conn.to]) continue;
-    network.edges[id][conn.to] = conn.weight;
-    network.edges[conn.to][id] = conn.weight; // undirected
-  }
-
-  // Update node list
-  setNodes(Object.keys(network.nodes));
-};
-
-
-
-
 
   function run(type: "BFS" | "DFS" | "UCS") {
     const result =
