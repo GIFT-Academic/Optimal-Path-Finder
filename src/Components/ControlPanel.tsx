@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { AddNodeModal } from "./AddNodeModal"; // import the modal
+
 interface Props {
   nodes: string[];
   start: string;
@@ -6,6 +9,7 @@ interface Props {
   setEnd: (v: string) => void;
   run: (algo: "BFS" | "DFS" | "UCS") => void;
   reset: () => void;
+  onAddNode: (id: string, connections: { to: string; weight: number }[]) => void; // callback to add node
 }
 
 export function ControlPanel({
@@ -16,7 +20,10 @@ export function ControlPanel({
   setEnd,
   run,
   reset,
+  onAddNode,
 }: Props) {
+  const [modalVisible, setModalVisible] = useState(false);
+
   return (
     <div className="panel">
       <label>Start Node</label>
@@ -38,7 +45,14 @@ export function ControlPanel({
         <button onClick={() => run("DFS")}>DFS</button>
         <button onClick={() => run("UCS")}>UCS</button>
         <button onClick={reset}>Clear</button>
+        <button onClick={() => setModalVisible(true)}>Add Node</button>
       </div>
+
+      <AddNodeModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onAddNode={onAddNode}
+      />
     </div>
   );
 }
